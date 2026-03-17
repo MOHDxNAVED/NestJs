@@ -1,0 +1,103 @@
+### variables
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+@taskId={{createTask.response.body.id}}
+
+###
+{{baseUrl}}
+
+
+### get All Taks
+GET {{baseUrl}}/tasks?offset=2&limit=4
+
+### get All Taks BY Status Filter
+GET {{baseUrl}}/tasks?status=DONE
+
+
+### get All task with serach query
+GET {{baseUrl}}/tasks?search=naved
+
+
+### get All task filter by labels
+GET {{baseUrl}}/tasks?labels=m
+
+
+### get All task Sorted
+GET {{baseUrl}}/tasks?sortBy=title&sortOrder=DESC
+
+
+###
+GET {{baseUrl}}/tasks/{{taskId}} 
+
+###
+GET {{baseUrl}}/tasks/{{taskId}}
+
+### create new task
+# @name createTask
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "D",
+  "description": "Complete NestJs Course",
+  "status": "IN_PROGRESS",
+  "userId":"1bf77096-b541-4c84-973b-1e7d82ae5f6e",
+  "labels":[
+    {
+      "name":"P1"
+    }
+  ]
+}
+
+
+### create new task to check validation error
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title":"" ,
+  "description": 123,
+  "status": "xxx",
+  "date":"1234"
+}
+
+
+
+### To update the task
+PATCH  {{baseUrl}}/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+
+  "status": "DONE",
+  "labels":[
+    {"name":"done"}
+  ]
+  
+  
+}
+
+
+### delete a task by id
+DELETE {{baseUrl}}/tasks/{{taskId}}
+
+
+
+### Add specific labels to task
+# @name addLabels
+POST {{baseUrl}}/tasks/{{taskId}}/labels
+Content-Type: {{contentType}}
+
+[
+  {"name":"P2"},
+  {"name":"P3"}
+]
+
+### Remove specifics Labels from task
+# @name removeLabels
+DELETE {{baseUrl}}/tasks/{{taskId}}/labels 
+Content-Type: {{contentType}}
+
+["P1","P2"]
+
